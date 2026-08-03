@@ -45,8 +45,8 @@ static const uint8_t wf_5g_160m_chans[] = {50, 114};
 #define WF_NUM_5G_160M_CHANS (sizeof(wf_5g_160m_chans) / sizeof(uint8_t))
 
 bool chspec_malformed(chanspec_t chanspec) {
-  uint16_t chspec_bw = CHSPEC_BW(chanspec);
-  uint16_t chspec_ch = CHSPEC_CHANNEL(chanspec);
+  chanspec_t chspec_bw = CHSPEC_BW(chanspec);
+  uint8_t chspec_ch = CHSPEC_CHANNEL(chanspec);
 
   /* must be 2G or 5G band */
   if (CHSPEC_IS2G(chanspec)) {
@@ -180,10 +180,10 @@ zx_status_t chspec_ctlchan(chanspec_t chspec, uint8_t* ctrl_chan) {
 }
 
 zx_status_t channel2chspec(uint8_t ctl_ch, uint32_t bw, chanspec_t* chanspec) {
-  uint8_t bw_mhz;
+  uint32_t bw_mhz;
   const uint8_t* center_ch = nullptr;
   uint8_t num_ch = 0;
-  int32_t sb = -1;
+  int16_t sb = -1;
 
   *chanspec = ((ctl_ch <= CH_MAX_2G_CHANNEL) ? WL_CHANSPEC_BAND_2G : WL_CHANSPEC_BAND_5G);
 

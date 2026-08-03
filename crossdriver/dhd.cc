@@ -135,7 +135,7 @@ bool get_histograms(wl_wstats_cnt_t wl_stats_cnt, chanspec_t chanspec, uint32_t 
     return false;
   }
 
-  int band = chanspec & WL_CHANSPEC_BAND_MASK;
+  chanspec_t band = chanspec & WL_CHANSPEC_BAND_MASK;
   AntennaId antenna_id;
   antenna_id.freq = (band == WL_CHANSPEC_BAND_5G) ? ANTENNA_5G : ANTENNA_2G;
   antenna_id.idx = (rxchain == 1) ? 0 : 1;
