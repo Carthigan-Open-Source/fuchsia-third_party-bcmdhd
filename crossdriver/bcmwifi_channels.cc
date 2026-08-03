@@ -179,7 +179,7 @@ zx_status_t chspec_ctlchan(chanspec_t chspec, uint8_t* ctrl_chan) {
   return ZX_OK;
 }
 
-zx_status_t channel2chspec(uint8_t ctl_ch, uint32_t bw, chanspec_t* chanspec) {
+zx_status_t channel2chspec(uint8_t ctl_ch, chanspec_t bw, chanspec_t* chanspec) {
   uint32_t bw_mhz;
   const uint8_t* center_ch = nullptr;
   uint8_t num_ch = 0;

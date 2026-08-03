@@ -241,6 +241,6 @@ zx_status_t chspec_ctlchan(chanspec_t chspec, uint8_t* ctrl_chan);
 
 // Set chanspec given control channel and bandwidth (WL_CHANSPEC_BW_*).
 // Ported from wf_channel2chspec.
-zx_status_t channel2chspec(uint8_t ctl_ch, uint32_t bw, chanspec_t* chanspec);
+zx_status_t channel2chspec(uint8_t ctl_ch, chanspec_t bw, chanspec_t* chanspec);
 
 #endif  // THIRD_PARTY_BCMDHD_CROSSDRIVER_BCMWIFI_CHANNELS_H_
